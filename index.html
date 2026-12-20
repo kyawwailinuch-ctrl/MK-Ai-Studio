@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091c">
+<meta name="description" content="MK AI Studio — AI video recap and creator workspace">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>MK AI Studio</title>
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a class="brand" href="#"><span class="brand-mark">MK</span><span><b>MK AI Studio</b><small>AI CREATOR WORKSPACE</small></span></a>
+    <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+    <nav id="sideNav">
+      <button class="nav-item active" data-page="home"><span>⌂</span><span data-i18n="home">ပင်မ</span></button>
+      <button class="nav-item" data-page="recap"><span>▣</span><span data-i18n="recap">AI Recap</span></button>
+      <button class="nav-item" data-page="script"><span>✧</span><span data-i18n="script">Script Studio</span></button>
+      <button class="nav-item" data-page="subtitle"><span>▤</span><span data-i18n="subtitle">Subtitle</span></button>
+      <button class="nav-item" data-page="dubbing"><span>◖</span><span data-i18n="dubbing">AI Dubbing</span></button>
+      <button class="nav-item" data-page="projects"><span>▱</span><span data-i18n="projects">Projects</span></button>
+    </nav>
+    <div class="side-label settings-label" data-i18n="preferences">PREFERENCES</div>
+    <button class="nav-item" data-page="subscription"><span>♛</span><span data-i18n="subscription">Subscription</span></button>
+    <button class="nav-item" data-page="settings"><span>⚙</span><span data-i18n="settings">Settings</span></button>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localMode">Local workspace</span><small>v1.0.0</small></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-brand" id="menuToggle">☰ <b>MK AI Studio</b></button>
+      <div class="crumb" id="crumb">Workspace / Home</div>
+      <div class="top-actions">
+        <select id="languageSelect" aria-label="Language"><option value="my">🇲🇲 မြန်မာ</option><option value="en">🇬🇧 English</option><option value="th">🇹🇭 ไทย</option></select>
+        <button class="icon-btn" id="installBtn" title="Install app" hidden>＋</button>
+        <div class="avatar">MK</div>
+      </div>
+    </header>
+    <section class="page active" id="page-home">
+      <div class="hero glass">
+        <div class="hero-copy"><div class="eyebrow"><span class="spark">✦</span> YOUR CREATIVE AI WORKSPACE</div>
+          <h1 data-i18n="welcome">အိုင်ဒီယာတွေကို<br><em>ဖန်တီးမှုအဖြစ်</em> ပြောင်းလဲလိုက်ပါ။</h1>
+          <p data-i18n="welcomeDesc">ရုပ်ရှင်အကျဉ်းချုပ်၊ Script နဲ့ Subtitle တွေကို တစ်နေရာတည်းမှာ ဖန်တီးပါ။</p>
+          <button class="primary-btn" data-go="recap"><span>✦</span> <span data-i18n="startRecap">Recap စတင်မယ်</span> <b>→</b></button>
+        </div><div class="hero-orb"><div class="orb-ring"></div><div class="orb-core">✦</div><span class="orb-tag tag-one">AI RECAP</span><span class="orb-tag tag-two">CREATE</span></div>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="tools">CREATIVE TOOLS</div><h2 data-i18n="chooseTool">ဘာဖန်တီးချင်ပါသလဲ?</h2></div><span class="muted" data-i18n="poweredBy">Gemini-powered workspace</span></div>
+      <div class="tool-grid">
+        <button class="tool-card glass" data-go="recap"><span class="tool-icon purple">▣</span><b data-i18n="movieRecap">Movie Recap</b><small data-i18n="movieRecapDesc">ဇာတ်လမ်းအကျဉ်းချုပ်ရေးပါ</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card glass" data-go="script"><span class="tool-icon pink">✧</span><b data-i18n="scriptWriter">Script Writer</b><small data-i18n="scriptWriterDesc">Video narration ရေးပါ</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card glass" data-go="subtitle"><span class="tool-icon blue">▤</span><b data-i18n="subtitleTool">Subtitle Studio</b><small data-i18n="subtitleToolDesc">စာတန်းထိုးနှင့် ဘာသာပြန်</small><span class="card-arrow">↗</span></button>
+        <button class="tool-card glass" data-go="dubbing"><span class="tool-icon gold">◖</span><b data-i18n="dubbingTool">Dubbing Studio</b><small data-i18n="dubbingToolDesc">အသံဖိုင်နှင့် dubbing workflow</small><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="section-heading compact"><div><div class="eyebrow" data-i18n="recent">RECENT ACTIVITY</div><h2 data-i18n="recentProjects">နောက်ဆုံး Project များ</h2></div><button class="text-btn" data-go="projects" data-i18n="viewAll">အားလုံးကြည့်ရန် →</button></div>
+      <div id="recentList" class="recent-list glass"><div class="empty-state">✧ <span data-i18n="noProjects">Project မရှိသေးပါ။ ပထမဆုံး Project စတင်ဖန်တီးပါ။</span></div></div>
+    </section>
+    <section class="page" id="page-recap">
+      <div class="page-title"><div class="eyebrow">AI STORY ENGINE</div><h1 data-i18n="recapTitle">Movie Recap Studio</h1><p data-i18n="recapIntro">ဇာတ်လမ်းအချက်အလက် သို့မဟုတ် transcript ကို ထည့်ပြီး Recap ရေးသားပါ။</p></div>
+      <div class="editor-layout"><div class="glass editor-card"><label data-i18n="movieTitle">Movie / Video Title</label><input id="recapTitleInput" placeholder="e.g. The hidden truth"><label data-i18n="sourceText">Story details / Transcript</label><textarea id="recapInput" rows="10" placeholder="Paste a transcript, plot summary, or scene notes here..."></textarea><div class="two-fields"><div><label data-i18n="outputLanguage">Output language</label><select id="recapLang"><option value="Burmese">မြန်မာ</option><option value="English">English</option><option value="Thai">ไทย</option></select></div><div><label data-i18n="duration">Narration length</label><select id="recapLength"><option>1 minute</option><option selected>3 minutes</option><option>5 minutes</option><option>10 minutes</option></select></div></div><button class="primary-btn full" id="generateRecap">✦ <span data-i18n="generateRecap">Recap ဖန်တီးမယ်</span></button></div><div class="glass result-card"><div class="result-head"><b data-i18n="result">RESULT</b><span class="pill">Gemini AI</span></div><div id="recapResult" class="result-body" data-i18n="resultPlaceholder">AI ရလဒ် ဒီနေရာမှာ ပေါ်လာပါမယ်။</div><div class="result-actions"><button class="secondary-btn" data-copy="recapResult">Copy</button><button class="secondary-btn" data-save="recap">Save Project</button></div></div></div>
+    </section>
+    <section class="page" id="page-script">
+      <div class="page-title"><div class="eyebrow">CREATIVE WRITING</div><h1 data-i18n="scriptTitle">Script Studio</h1><p data-i18n="scriptIntro">Reel, YouTube narration နဲ့ short-form video အတွက် Script ဖန်တီးပါ။</p></div>
+      <div class="glass editor-card"><label data-i18n="topic">Video topic</label><input id="scriptTopic" placeholder="What is your video about?"><div class="two-fields"><div><label data-i18n="platform">Platform</label><select id="scriptPlatform"><option>YouTube</option><option>Facebook Reel</option><option>TikTok</option></select></div><div><label data-i18n="duration">Duration</label><select id="scriptDuration"><option>30 seconds</option><option selected>60 seconds</option><option>3 minutes</option><option>5 minutes</option></select></div></div><label data-i18n="extraNotes">Extra details</label><textarea id="scriptNotes" rows="5" placeholder="Key facts, tone, audience..."></textarea><button class="primary-btn" id="generateScript">✦ <span data-i18n="generateScript">Script ဖန်တီးမယ်</span></button><div class="output-box" id="scriptResult"></div><div class="result-actions"><button class="secondary-btn" data-copy="scriptResult">Copy</button><button class="secondary-btn" data-save="script">Save Project</button></div></div>
+    </section>
+    <section class="page" id="page-subtitle">
+      <div class="page-title"><div class="eyebrow">CAPTION WORKFLOW</div><h1 data-i18n="subtitleTitle">Subtitle Studio</h1><p data-i18n="subtitleIntro">Transcript ကို subtitle အဖြစ်ခွဲပြီး ဘာသာပြန်နိုင်ပါတယ်။</p></div>
+      <div class="glass editor-card"><label data-i18n="transcript">Transcript / Text</label><textarea id="subtitleInput" rows="9" placeholder="Paste spoken words or transcript..."></textarea><div class="two-fields"><div><label data-i18n="fromLanguage">From</label><select id="subtitleFrom"><option>Auto detect</option><option>English</option><option>Burmese</option><option>Thai</option></select></div><div><label data-i18n="toLanguage">Translate to</label><select id="subtitleTo"><option>Burmese</option><option>English</option><option>Thai</option></select></div></div><button class="primary-btn" id="generateSubtitle">✦ <span data-i18n="makeSubtitle">Subtitle / Translation ဖန်တီးမယ်</span></button><div class="output-box" id="subtitleResult"></div><div class="result-actions"><button class="secondary-btn" data-copy="subtitleResult">Copy</button><button class="secondary-btn" id="downloadSrt">Download SRT</button><button class="secondary-btn" data-save="subtitle">Save Project</button></div></div>
+    </section>
+    <section class="page" id="page-dubbing">
+      <div class="page-title"><div class="eyebrow">VOICE WORKFLOW</div><h1 data-i18n="dubbingTitle">AI Dubbing Studio</h1><p data-i18n="dubbingIntro">အသံဖိုင်ကို ထည့်သွင်းပြီး transcript ရယူရန် သို့မဟုတ် dubbing script ပြင်ဆင်ရန်။</p></div>
+      <div class="glass editor-card"><div class="notice">ⓘ <span data-i18n="dubbingNotice">ဒီ Version မှာ audio upload နဲ့ script ပြင်ဆင်မှုကို ပံ့ပိုးထားပါတယ်။ AI voice generation ကို နောက်ထပ် voice provider ချိတ်ဆက်ပြီးမှ အသုံးပြုနိုင်ပါမယ်။</span></div><label data-i18n="audioFile">Audio file</label><input id="audioFile" type="file" accept="audio/*"><audio id="audioPreview" controls hidden></audio><label data-i18n="dubbingScript">Dubbing script</label><textarea id="dubbingInput" rows="7" placeholder="Paste or write your translated voice script..."></textarea><button class="secondary-btn" data-copy="dubbingInput">Copy script</button></div>
+    </section>
+    <section class="page" id="page-projects">
+      <div class="page-title"><div class="eyebrow">YOUR LIBRARY</div><h1 data-i18n="projectsTitle">Projects & History</h1><p data-i18n="projectsIntro">ဒီ Browser ထဲမှာ သိမ်းထားတဲ့ Project များ။</p></div><div id="projectsList" class="projects-grid"></div>
+    </section>
+    <section class="page" id="page-subscription">
+      <div class="page-title"><div class="eyebrow">MEMBERSHIP</div><h1 data-i18n="plansTitle">Plans for creators</h1><p data-i18n="plansIntro">Free နဲ့စတင်ပြီး လိုအပ်မှ Premium ကို ရွေးချယ်နိုင်ပါတယ်။</p></div>
+      <div class="plans"><div class="glass plan-card"><span class="plan-icon">✦</span><h2>Free</h2><div class="price">$0 <small>/ forever</small></div><p data-i18n="freePlanDesc">ကိုယ်ပိုင် Gemini API Key ဖြင့် စမ်းသပ်အသုံးပြုရန်။</p><ul><li>✓ Workspace tools</li><li>✓ BYO Gemini API key</li><li>✓ Local project history</li><li>✓ 3 languages</li></ul><span class="pill active-pill">CURRENT PLAN</span></div><div class="glass plan-card premium"><span class="plan-icon">♛</span><h2>Premium</h2><div class="price" data-i18n="comingSoon">Coming soon</div><p data-i18n="premiumDesc">Cloud processing, shared projects and advanced tools.</p><ul><li>✓ Cloud project sync</li><li>✓ Advanced video processing</li><li>✓ Voice provider integration</li><li>✓ Priority support</li></ul><span class="pill">NOT AVAILABLE YET</span></div></div><div class="notice">Subscription checkout မဖွင့်သေးပါ။ တကယ့်ငွေပေးချေမှုကို payment provider နဲ့ backend ချိတ်ဆက်ပြီးမှ ဖွင့်ပါမယ်။</div>
+    </section>
+    <section class="page" id="page-settings">
+      <div class="page-title"><div class="eyebrow">CONFIGURATION</div><h1 data-i18n="settingsTitle">Settings</h1><p data-i18n="settingsIntro">ဘာသာစကားနဲ့ Gemini API ကို စီမံပါ။</p></div>
+      <div class="glass editor-card"><h2>✦ Gemini API</h2><p class="muted" data-i18n="apiHelp">Google AI Studio မှ API Key ရယူပြီး ဒီ Browser မှာ ထည့်သွင်းပါ။</p><label>Gemini API Key</label><div class="key-row"><input id="apiKey" type="password" placeholder="Paste your Gemini API key"><button class="secondary-btn" id="toggleKey">Show</button></div><div class="two-fields"><div><label>Model</label><select id="geminiModel"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gemini-2.0-flash">Gemini 2.0 Flash</option></select></div><div><label>Key storage</label><select disabled><option>Current browser only</option></select></div></div><div class="result-actions"><button class="primary-btn" id="saveKey">Save API Key</button><button class="secondary-btn" id="clearKey">Remove Key</button><a class="text-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get API key ↗</a></div><div id="keyStatus" class="muted"></div><div class="notice warning">လုံခြုံရေး: Browser ထဲသိမ်းထားတဲ့ API Key ကို ဒီ Device ရဲ့ Browser အသုံးပြုသူများက ရယူနိုင်နိုင်ပါတယ်။ Public app အဖြစ် ဖြန့်ချိမယ်ဆိုရင် backend proxy နဲ့ rate limit ထည့်ပါ။</div></div>
+    </section>
+    <footer>MK AI Studio <span>•</span> Built for creators <span>•</span> <span id="year"></span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
